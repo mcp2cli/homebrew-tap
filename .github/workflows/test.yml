@@ -1,0 +1,28 @@
+# Install, test and audit the formula on each change.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # Taps this checkout as mcp2cli/tap.
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+      - run: brew install mcp2cli/tap/mcp2cli
+      - run: brew test mcp2cli/tap/mcp2cli
+      - run: brew audit --strict --online mcp2cli/tap/mcp2cli
+      - run: mcp2cli --version
