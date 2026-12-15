@@ -3,16 +3,15 @@
 class Mcp2cli < Formula
   desc "Turn any MCP server into a native command-line application"
   homepage "https://mcp2cli.dev"
-  version "0.2.8"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/mcp2cli/source-code/releases/download/v#{version}/mcp2cli-#{version}-aarch64-apple-darwin.tar.xz"
+      url "https://github.com/mcp2cli/source-code/releases/download/v0.2.8/mcp2cli-0.2.8-aarch64-apple-darwin.tar.xz"
       sha256 "a534404b0f77f19da3841c1a08f63300677c13140dc5aa47fb46743e91eba9e6"
     end
     on_intel do
-      url "https://github.com/mcp2cli/source-code/releases/download/v#{version}/mcp2cli-#{version}-x86_64-apple-darwin.tar.xz"
+      url "https://github.com/mcp2cli/source-code/releases/download/v0.2.8/mcp2cli-0.2.8-x86_64-apple-darwin.tar.xz"
       sha256 "bb51073ae983906e4521d4951a3d5dc64d87fa2a462cf66209749b8efae86942"
     end
   end
@@ -20,11 +19,11 @@ class Mcp2cli < Formula
   # Linux uses the static musl builds: they run on any glibc version.
   on_linux do
     on_arm do
-      url "https://github.com/mcp2cli/source-code/releases/download/v#{version}/mcp2cli-#{version}-aarch64-unknown-linux-musl.tar.xz"
+      url "https://github.com/mcp2cli/source-code/releases/download/v0.2.8/mcp2cli-0.2.8-aarch64-unknown-linux-musl.tar.xz"
       sha256 "f17c1bb0121fc018cb87825246e648727d8a1cd3564275bd5b9495a4ceaae6e5"
     end
     on_intel do
-      url "https://github.com/mcp2cli/source-code/releases/download/v#{version}/mcp2cli-#{version}-x86_64-unknown-linux-musl.tar.xz"
+      url "https://github.com/mcp2cli/source-code/releases/download/v0.2.8/mcp2cli-0.2.8-x86_64-unknown-linux-musl.tar.xz"
       sha256 "ab30229361bae092b5fce5bcc7ab49e966769b3a9219a9047d2c1932dd7b8f63"
     end
   end
